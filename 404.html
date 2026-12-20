@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOX – Ta voix, tes amis</title>
+<meta name="description" content="Rejoins-moi sur VOX, le réseau social 100 % vocal.">
+<meta property="og:title" content="Rejoins-moi sur VOX 🎙️">
+<meta property="og:description" content="Le réseau social 100 % vocal.">
+<meta property="og:image" content="https://vox.zed-dev.net/icon.png">
+<meta name="apple-itunes-app" content="app-id=6847215430">
+<link rel="icon" href="/icon.png">
+<base href="/">
+<style>
+:root{--bg:#0B0B0E;--card:#15151B;--text:#ECEAF2;--muted:#A6A3B3;--lilac:#B9A4FF;--line:#2A2833}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(40rem 30rem at 0% 0%,rgba(185,164,255,.16),transparent 70%),
+             radial-gradient(36rem 28rem at 100% 10%,rgba(255,190,160,.10),transparent 70%),
+             radial-gradient(40rem 30rem at 50% 100%,rgba(150,240,210,.08),transparent 70%)}
+header{max-width:760px;margin:0 auto;padding:28px 20px 0;display:flex;align-items:center;gap:12px}
+header img{width:40px;height:40px;border-radius:10px}
+header a.brand{color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.08em;font-size:20px}
+nav{max-width:760px;margin:0 auto;padding:14px 20px 0;display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px}
+nav a.on{color:var(--bg);background:var(--lilac);border-color:var(--lilac);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:8px 20px 64px}
+h1{font-size:30px;line-height:1.2;margin:28px 0 4px}
+h1+p{color:var(--muted);margin-top:0}
+h2{font-size:21px;margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:24px 0 6px;color:var(--lilac)}
+a{color:var(--lilac)}
+strong{color:#fff}
+ul{padding-left:1.2em}li{margin:4px 0}
+.table{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}tr:last-child td{border-bottom:0}
+.cards{display:grid;gap:12px;margin-top:24px}
+.cards a{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);text-decoration:none}
+.cards a span{display:block;color:var(--muted);font-size:14px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
+
+.invite{max-width:420px;margin:40px auto 0;padding:28px 22px;text-align:center;border:1px solid var(--line);border-radius:24px;background:var(--card)}
+.invite img{width:84px;height:84px;border-radius:22px}
+.invite h1{font-size:24px;margin:18px 0 6px}
+.invite p{color:var(--muted);margin:0 0 6px}
+.invite .id{display:inline-block;margin:8px 0 4px;padding:6px 14px;border-radius:999px;background:#1E1C26;color:var(--lilac);font-weight:700;letter-spacing:.03em}
+.btn{display:block;margin:12px 0 0;padding:14px 18px;border-radius:16px;font-weight:700;text-decoration:none}
+.btn.main{background:var(--lilac);color:#0B0B0E}
+.btn.alt{border:1px solid var(--line);color:var(--text)}
+.hint{font-size:13.5px;margin-top:18px !important}
+</style>
+</head>
+<body>
+<main>
+<div class="invite" id="invite">
+<img src="/icon.png" alt="VOX">
+<h1 id="title">VOX</h1>
+<p id="lead"></p>
+<div id="id" class="id" hidden></div>
+<div id="buttons"></div>
+<p class="hint" id="hint"></p>
+</div>
+</main>
+<footer style="text-align:center">VOX · <a href="/" id="legal">Informations légales</a></footer>
+<script>
+(function () {
+  var APP_STORE = "https://apps.apple.com/app/id6847215430";
+  var PLAY = "https://play.google.com/store/apps/details?id=com.vox.socialaudio";
+  var TESTFLIGHT = "https://testflight.apple.com/join/gUr6MqnW";
+  var EU_READY = false;
+  // Pays de l'UE, devinés par le fuseau horaire du téléphone.
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var EU_ZONES = ['Paris','Brussels','Luxembourg','Berlin','Busingen','Madrid','Lisbon','Rome','Vienna','Amsterdam','Dublin','Athens','Helsinki','Stockholm','Copenhagen','Warsaw','Prague','Bratislava','Budapest','Ljubljana','Zagreb','Bucharest','Sofia','Vilnius','Riga','Tallinn','Malta','Nicosia','Monaco','Andorra','San_Marino','Vatican'];
+  var inEU = EU_ZONES.some(function (z) { return tz.indexOf('Europe/' + z) === 0; }) || /^Atlantic\/(Canary|Madeira|Azores)/.test(tz) || /^Africa\/Ceuta/.test(tz) || /^Indian\/Reunion|^America\/(Guadeloupe|Martinique|Cayenne)/.test(tz);
+  var betaFirst = !EU_READY && inEU;
+  var en = !/^fr/i.test(navigator.language || 'fr');
+  var T = en ? {
+    friend: '{id} invites you to VOX', group: 'You are invited to a group on VOX',
+    lead: 'The 100% voice social network. Talk with your friends using voice messages.',
+    open: 'Open in VOX', ios: 'Download on the App Store', android: 'Get it on Google Play',
+    beta: 'Join the beta (TestFlight)', betaHint: 'Not on the App Store in your country yet: install Apple’s free TestFlight app, then join the VOX beta.',
+    hintFriend: 'Once VOX is installed, tap this link again, or enter {id} in “Who invited you?” when signing up.',
+    hintGroup: 'Once VOX is installed, tap this link again, or join with the code {id} in Groups.',
+    notFound: 'Page not found', notFoundLead: 'This page does not exist.', home: 'Back to home', legal: 'Legal information'
+  } : {
+    friend: '{id} t’invite sur VOX', group: 'Tu es invité dans un groupe VOX',
+    lead: 'Le réseau social 100 % vocal. Parle à tes amis en messages vocaux.',
+    open: 'Ouvrir dans VOX', ios: 'Télécharger sur l’App Store', android: 'Disponible sur Google Play',
+    beta: 'Rejoindre la bêta (TestFlight)', betaHint: 'Pas encore sur l’App Store dans ton pays : installe l’app gratuite TestFlight d’Apple, puis rejoins la bêta de VOX.',
+    hintFriend: 'Une fois VOX installé, retouche ce lien, ou indique {id} dans « Qui t’a invité ? » à l’inscription.',
+    hintGroup: 'Une fois VOX installé, retouche ce lien, ou rejoins le groupe avec le code {id} dans Groupes.',
+    notFound: 'Page introuvable', notFoundLead: 'Cette page n’existe pas.', home: 'Retour à l’accueil', legal: 'Informations légales'
+  };
+  if (en) document.documentElement.lang = 'en';
+  document.getElementById('legal').textContent = T.legal;
+  var m = location.pathname.match(/^\/(u|g)\/([^\/]+)\/?$/i);
+  var friend = m && m[1].toLowerCase() === 'u' ? decodeURIComponent(m[2]).match(/^@?([a-z0-9_.-]+?)-(\d{3,6})$/i) : null;
+  var code = m && m[1].toLowerCase() === 'g' ? decodeURIComponent(m[2]).toUpperCase() : null;
+  if (code && !/^[A-Z0-9]{6}$/.test(code)) code = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function btn(href, label, cls) {
+    var a = document.createElement('a'); a.href = href; a.textContent = label; a.className = 'btn ' + cls;
+    $('buttons').appendChild(a);
+  }
+  if (!friend && !code) {
+    document.title = 'VOX – ' + T.notFound;
+    $('title').textContent = T.notFound; $('lead').textContent = T.notFoundLead;
+    btn('/', T.home, 'main');
+    return;
+  }
+  var id = friend ? '@' + friend[1].toLowerCase() + '#' + friend[2] : code;
+  $('title').textContent = (friend ? T.friend : T.group).replace('{id}', friend ? '@' + friend[1].toLowerCase() : '');
+  $('lead').textContent = T.lead;
+  $('id').textContent = id; $('id').hidden = false;
+  $('hint').textContent = (friend ? T.hintFriend : T.hintGroup).replace('{id}', id);
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document);
+  var android = /Android/i.test(ua);
+  var deep = 'vox://' + (friend ? 'u/' + friend[1].toLowerCase() + '-' + friend[2] : 'g/' + code);
+  if (ios || android) btn(deep, T.open, 'alt');
+  if (!android && betaFirst) {
+    btn(TESTFLIGHT, T.beta, ios ? 'main' : 'alt');
+    var bh = document.createElement('p'); bh.className = 'hint'; bh.textContent = T.betaHint;
+    $('buttons').appendChild(bh);
+  }
+  if (!android) btn(APP_STORE, T.ios, ios && !betaFirst ? 'main' : 'alt');
+  if (!ios) btn(PLAY, T.android, android ? 'main' : 'alt');
+})();
+</script>
+</body>
+</html>

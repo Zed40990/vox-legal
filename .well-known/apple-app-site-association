@@ -1,0 +1,27 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "F346SQCMVZ.com.vox.socialaudio"
+        ],
+        "components": [
+          {
+            "/": "/u/*"
+          },
+          {
+            "/": "/g/*"
+          }
+        ]
+      },
+      {
+        "appID": "F346SQCMVZ.com.vox.socialaudio",
+        "paths": [
+          "/u/*",
+          "/g/*"
+        ]
+      }
+    ]
+  }
+}

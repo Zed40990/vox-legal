@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vox.socialaudio",
+      "sha256_cert_fingerprints": [
+        "16:91:65:45:2D:75:60:97:4B:1F:40:06:AC:E3:28:0A:48:D3:F0:F3:0C:F4:84:AE:59:22:5D:C2:9E:4C:D0:AB"
+      ]
+    }
+  }
+]
